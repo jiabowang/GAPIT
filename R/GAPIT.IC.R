@@ -44,6 +44,10 @@ print("GAPIT.IC in process...")
        colnames(CV)=c("taxa","overall")
        print(paste("There is 0 Covariances.",sep=""))
      }
+     # P1-10: explicit check for NA phenotype (common in CV where validation folds are masked as NA)
+     if(any(is.na(Y[,2]))) {
+       print("GAPIT says: NA detected in phenotype (column 2). Individuals with NA phenotype are treated as validation and excluded from the reference set; if they remain in GD they will be inferred via RefInf=2.")
+     }
      Y=Y[!is.na(Y[,2]),]
      taxa_Y=as.character(Y[,1])
      # print(head(PC))

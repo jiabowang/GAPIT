@@ -147,11 +147,11 @@
         if(theLoop!=1){
           seqQTN.p = myPrior
           if(theLoop == 2){
-            bonferroniCutOff = cutOff/nm
+            bonferroniCutOff = 0.01/nm
             sp = sort(seqQTN.p)
-            spd = abs(cutOff - sp * nm/cutOff)
+            spd = abs(0.01 - sp * nm/0.01)
             index_fdr = grep(min(spd), spd)[1]
-            FDRcutoff = cutOff * index_fdr/nm
+            FDRcutoff = 0.01 * index_fdr/nm
             if(FDRcut){
               index.p = seqQTN.p < (FDRcutoff)
             }else{
@@ -251,9 +251,9 @@
             }
           }else{
             sp=sort(seqQTN.p)
-            spd=abs(cutOff-sp*nm/cutOff)
+            spd=abs(0.01-sp*nm/0.01)
             index_fdr=grep(min(spd),spd)[1]
-            FDRcutoff=cutOff*index_fdr/nm
+            FDRcutoff=0.01*index_fdr/nm
 
             if(FDRcut){
               index.cutoff=FDRcutoff

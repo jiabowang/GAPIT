@@ -567,11 +567,11 @@ function(x=0,h2=.5,r=.25){
         if(theLoop!=1){
           seqQTN.p = myPrior
           if(theLoop == 2){
-            bonferroniCutOff = cutOff/nm
+            bonferroniCutOff = 0.01/nm
             sp = sort(seqQTN.p)
-            spd = abs(cutOff - sp * nm/cutOff)
+            spd = abs(0.01 - sp * nm/0.01)
             index_fdr = grep(min(spd), spd)[1]
-            FDRcutoff = cutOff * index_fdr/nm
+            FDRcutoff = 0.01 * index_fdr/nm
             if(FDRcut){
               index.p = seqQTN.p < (FDRcutoff)
             }else{
@@ -671,9 +671,9 @@ function(x=0,h2=.5,r=.25){
             }
           }else{
             sp=sort(seqQTN.p)
-            spd=abs(cutOff-sp*nm/cutOff)
+            spd=abs(0.01-sp*nm/0.01)
             index_fdr=grep(min(spd),spd)[1]
-            FDRcutoff=cutOff*index_fdr/nm
+            FDRcutoff=0.01*index_fdr/nm
 
             if(FDRcut){
               index.cutoff=FDRcutoff
@@ -7091,11 +7091,9 @@ function(GM,P=NULL,Prior=NULL,kinship.algorithm="FARM-CPU"){
             if(theLoop!=1){
                 seqQTN.p = myPrior[seqQTN]
                 if(theLoop==2){
-                    #index.p=seqQTN.p<0.01/nm
-                    index.p = seqQTN.p<QTN.threshold
+                    index.p = seqQTN.p<(0.01/nm)
                     if(!is.na(p.threshold)){
-                        #index.p=seqQTN.p<p.threshold
-                        index.p = seqQTN.p<QTN.threshold
+                        index.p = seqQTN.p<(0.01/nm)
                     }
                     seqQTN.p = seqQTN.p[index.p]
                     seqQTN = seqQTN[index.p]
@@ -7110,11 +7108,9 @@ function(GM,P=NULL,Prior=NULL,kinship.algorithm="FARM-CPU"){
                     #print(seqQTN.p[1:length(seqQTN.save)]<1)
                     #print(seqQTN.p[(length(seqQTN.save)+1):length(seqQTN)]<0.01/nm)
                     
-                    #index.p=seqQTN.p<(0.01/nm)
-                    index.p = seqQTN.p<QTN.threshold
+                    index.p = seqQTN.p<(0.01/nm)
                     if(!is.na(p.threshold)){
-                        #index.p=seqQTN.p<p.threshold
-                        index.p = seqQTN.p<QTN.threshold
+                        index.p = seqQTN.p<(0.01/nm)
                     }
                     index.p[seqQTN%in%seqQTN.save]=TRUE
                     #print(index.p)
@@ -9155,6 +9151,10 @@ print("GAPIT.IC in process...")
        CV[,2]=1
        colnames(CV)=c("taxa","overall")
        print(paste("There is 0 Covariances.",sep=""))
+     }
+     # P1-10: explicit check for NA phenotype (common in CV where validation folds are masked as NA)
+     if(any(is.na(Y[,2]))) {
+       print("GAPIT says: NA detected in phenotype (column 2). Individuals with NA phenotype are treated as validation and excluded from the reference set; if they remain in GD they will be inferred via RefInf=2.")
      }
      Y=Y[!is.na(Y[,2]),]
      taxa_Y=as.character(Y[,1])

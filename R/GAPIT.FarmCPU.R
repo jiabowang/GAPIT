@@ -1469,11 +1469,9 @@ function(GM,P=NULL,Prior=NULL,kinship.algorithm="FARM-CPU"){
             if(theLoop!=1){
                 seqQTN.p = myPrior[seqQTN]
                 if(theLoop==2){
-                    #index.p=seqQTN.p<0.01/nm
-                    index.p = seqQTN.p<QTN.threshold
+                    index.p = seqQTN.p<(0.01/nm)
                     if(!is.na(p.threshold)){
-                        #index.p=seqQTN.p<p.threshold
-                        index.p = seqQTN.p<QTN.threshold
+                        index.p = seqQTN.p<(0.01/nm)
                     }
                     seqQTN.p = seqQTN.p[index.p]
                     seqQTN = seqQTN[index.p]
@@ -1488,11 +1486,9 @@ function(GM,P=NULL,Prior=NULL,kinship.algorithm="FARM-CPU"){
                     #print(seqQTN.p[1:length(seqQTN.save)]<1)
                     #print(seqQTN.p[(length(seqQTN.save)+1):length(seqQTN)]<0.01/nm)
                     
-                    #index.p=seqQTN.p<(0.01/nm)
-                    index.p = seqQTN.p<QTN.threshold
+                    index.p = seqQTN.p<(0.01/nm)
                     if(!is.na(p.threshold)){
-                        #index.p=seqQTN.p<p.threshold
-                        index.p = seqQTN.p<QTN.threshold
+                        index.p = seqQTN.p<(0.01/nm)
                     }
                     index.p[seqQTN%in%seqQTN.save]=TRUE
                     #print(index.p)
