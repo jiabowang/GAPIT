@@ -78,7 +78,7 @@ if(is.null(DP)&is.null(IC))#inputdata is other method result
     # print("Filtering SNPs with MAF..." )
     index=maf>=SNP.MAF
     PWI.Filtered=cbind(GI,ps,maf,nobs,rsquare_base,rsquare)#[index,]
-    colnames(PWI.Filtered)=c("SNP","Chromosome","Position ","P.value", "maf", "nobs", "Rsquare.of.Model.without.SNP","Rsquare.of.Model.with.SNP")
+    colnames(PWI.Filtered)=c("SNP","Chromosome","Position","P.value", "maf", "nobs", "Rsquare.of.Model.without.SNP","Rsquare.of.Model.with.SNP")
     if(!is.null(PWI.Filtered))
       {
         print("Calculating FDR..." )

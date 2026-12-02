@@ -1457,7 +1457,7 @@ Memory=GAPIT.Memory(Memory=Memory,Infor="Extract GWAS start")
   
 	PWI.Filtered=cbind(GI,ps,maf,nobs,rsquare_base,rsquare,effect.est)#[index,]
 	#print(dim(PWI.Filtered))
-	colnames(PWI.Filtered)=c("SNP","Chromosome","Position ","P.value", "maf", "nobs", "Rsquare.of.Model.without.SNP","Rsquare.of.Model.with.SNP","effect")
+	colnames(PWI.Filtered)=c("SNP","Chromosome","Position","P.value", "maf", "nobs", "Rsquare.of.Model.without.SNP","Rsquare.of.Model.with.SNP","effect")
 
 if(!byPass){  
    if(Create.indicator){
@@ -1479,13 +1479,13 @@ if(!byPass){
     GWAS.2 <- GWAS.2[,-1]
     
     #Add column names
-    colnames(GWAS.2) <- c("SNP","Chromosome","Position ", "Genotype", "Allelic Effect Estimate")
+    colnames(GWAS.2) <- c("SNP","Chromosome","Position", "Genotype", "Allelic Effect Estimate")
     
     
    }
    if(!Create.indicator){ 
     GWAS.2 <- PWI.Filtered[,c(1:3,9)]
-    colnames(GWAS.2) <- c("SNP","Chromosome","Position ", "Allelic Effect Estimate")
+    colnames(GWAS.2) <- c("SNP","Chromosome","Position", "Allelic Effect Estimate")
    } 
 }
 Timmer=GAPIT.Timmer(Timmer=Timmer,Infor="MAF filtered")
@@ -1614,5 +1614,4 @@ return (list(Timmer=Timmer,Compression=Compression,kinship.optimum=theK.back, ki
 } #end if non-SUPER.GS situation, this is a long if statement, structure needs improvement
 }#The function GAPIT.Main ends here
 #=============================================================================================
-
 

@@ -1415,7 +1415,7 @@ function(GM,P=NULL,Prior=NULL,kinship.algorithm="FARM-CPU"){
             }
             
             #when FARM-CPU can not work, make a new QQ plot and manhatthan plot
-            if(theLoop==2&&is.null(seqQTN)){
+            if(theLoop==2 && (is.null(seqQTN) || length(seqQTN)==0)){
                 #Report
                 GWAS = cbind(GM,P,MAF,myGLM$B)
                 #if(isDone | iteration.output){
@@ -2040,6 +2040,5 @@ function(Y=NULL,CV=NULL,GK=NULL){
     return (list(REMLs=REMLs,vg=vg,ve=ve,delta=delta))
 } #end of FarmCPU.Burger
 #=============================================================================================
-
 
 
